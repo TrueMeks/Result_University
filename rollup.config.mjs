@@ -1,8 +1,47 @@
+import styles from 'rollup-plugin-styles';
+import image from '@rollup/plugin-image';
+import babel from '@rollup/plugin-babel';
+import serve from 'rollup-plugin-serve';
+import livereload from 'rollup-plugin-livereload';
+
 export default {
-    input: 'index.js',          // Входной файл
+    input: 'index.js',
     output: {
-        file: 'dist/bundle.js',   // Выходной файл (будет создан в папке dist)
-        format: 'iife',           // Формат (iife подходит для браузеров)
-        name: 'bundle'            // Имя глобальной переменной (если нужно)
+        file: 'dist/bundle.js',
+        format: 'iife',
+        name: 'bundle',
+        sourcemap: true
+    },
+    plugins: [
+
+        styles({
+            mode: 'extract',
+            sourceMap: true
+        }),
+
+
+        image(),
+
+
+        babel({
+            babelHelpers: 'bundled',
+            presets: ['@babel/preset-env']
+        }),
+
+
+        serve({
+            open: true,
+            port: 3000,
+            contentBase: '.'
+        }),
+
+
+        livereload({
+            watch: 'dist',
+            delay: 500
+        })
+    ],
+    watch: {
+        include: '**'
     }
 };
